@@ -1,0 +1,25 @@
+-- Tabla de medidas: _Medidas
+
+Total Ingresos =
+SUM(Fact_Ventas[total_venta])
+
+Ingresos YTD =
+TOTALYTD(
+    [Total Ingresos],
+    Dim_Fechas[Date]
+)
+
+Ingresos Año Anterior =
+CALCULATE(
+    [Total Ingresos],
+    SAMEPERIODLASTYEAR(Dim_Fechas[Date])
+)
+
+% Crecimiento YoY =
+VAR IngresosActuales = [Total Ingresos]
+VAR IngresosAnteriores = [Ingresos Año Anterior]
+RETURN
+    DIVIDE(
+        IngresosActuales - IngresosAnteriores,
+        IngresosAnteriores
+    )

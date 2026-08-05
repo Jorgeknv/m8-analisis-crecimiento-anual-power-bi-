@@ -1,0 +1,13 @@
+-- Tabla calendario
+Dim_Fechas =
+CALENDAR(
+    MIN(Fact_Ventas[fecha_venta]),
+    MAX(Fact_Ventas[fecha_venta])
+)
+
+-- Columnas calculadas
+Año = YEAR(Dim_Fechas[Date])
+Mes Número = MONTH(Dim_Fechas[Date])
+Mes Nombre = FORMAT(Dim_Fechas[Date], "MMMM")
+Trimestre = "T" & QUARTER(Dim_Fechas[Date])
+Semana = WEEKNUM(Dim_Fechas[Date])
